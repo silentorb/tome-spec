@@ -50,8 +50,8 @@ Version **1**. A shared model file. It declares **enums** and legacy **relations
 | Field | Notes |
 | --- | --- |
 | `id` | Non-empty string |
-| `sourceTypeId` | Type table ULID. The rule applies when the source node is an instance of it |
+| `sourceTypeId` | Type ULID. The rule applies when it is among the source node's types ([core-ontology.md](../../model/core-ontology.md#type-identity)) |
 | `type` | A relationship slug. Legacy key `label` is accepted on read |
-| `allowedTargetTypeIds` | Type table ULIDs. The target must be an instance of one of them |
+| `allowedTargetTypeIds` | Type ULIDs. One of them must be among the target's types |
 
 Endpoint constraints are moving to `associations.json` `endpoints`. Servers **may** use rules to validate links, and **must** preserve them.

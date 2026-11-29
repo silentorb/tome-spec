@@ -37,6 +37,7 @@ When a spec and an implementation disagree, fix one of them explicitly. Don't le
 | --- | --- |
 | Core Tome vs Doc Tome, glossary | [model/overview.md](./docs/model/overview.md) |
 | Nodes, relationships, projections, enums, archive | [model/graph.md](./docs/model/graph.md) |
+| Typing (is-a), canonical core ids, the built-in membership type | [model/core-ontology.md](./docs/model/core-ontology.md) |
 | Relationship types, traits, predicates, patterns, member scopes | [model/ontology.md](./docs/model/ontology.md) |
 | Sets, type tables, membership scalars, archive hub | [model/sets-and-type-tables.md](./docs/model/sets-and-type-tables.md) |
 | Corpora, multi-corpus sessions, ownership, model merge | [model/corpora.md](./docs/model/corpora.md) |

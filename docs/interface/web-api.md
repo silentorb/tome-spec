@@ -121,7 +121,7 @@ The session's corpus catalog.
 | --- | --- |
 | `q` | The search text. An empty value means **browse** (titles in order) |
 | `limit` | Default `20` |
-| `allowedTypeIds` | Comma-separated type table ids. Results are restricted to their instances |
+| `allowedTypeIds` | Comma-separated type ids. Results are restricted to nodes whose types ([core-ontology.md](../model/core-ontology.md#type-identity)) include one of them |
 | `role` | `title` or `content` (default). See [querying.md](../model/querying.md#search) |
 
 Response: `{ "results": NodeSummary[], "searchAvailable": boolean }`. `searchAvailable` reports whether a searcher is bound for `role`.
@@ -131,7 +131,7 @@ Response: `{ "results": NodeSummary[], "searchAvailable": boolean }`. `searchAva
 | Field | Notes |
 | --- | --- |
 | `id`, `title` | — |
-| `primaryTypeTitle` | The title of the node's primary type table, or `null` |
+| `primaryTypeTitle` | The title of the node's primary **direct** type (first by title among its direct types), or `null` |
 | `corpus` | Owning corpus id (multi-corpus sessions) |
 | `corpusReadonly` | `true` when the owning corpus is readonly |
 
@@ -177,7 +177,7 @@ All writes go through the authorizer's modification decision (family in brackets
 
 ### `PATCH /api/nodes/:id/properties` [`node.property`]
 
-Sets a **structured** column value (`imp_graph` / `json`) of the node, as an instance of a type table. The value is stored on the node or on the membership, depending on the column's `storage`.
+Sets a **structured** column value (`imp_graph` / `json`) of the node, as an instance of a type table. The value is stored on the node or on the instance's is-a relationship to the type table, depending on the column's `storage`.
 
 - Body: `{ "databaseId": ULID, "property": string, "value": any }`. `databaseId` is the type table, and `property` is the column key.
 - Response: `{ "ok": true }`.

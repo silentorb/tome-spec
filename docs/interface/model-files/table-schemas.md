@@ -35,7 +35,7 @@ An entry here makes its node a **type table**.
 | `name` | all | Display label |
 | `type` | all | See the types below |
 | `enumId` | `select`, `status`, `multi_select` | An enum id from `schema.json` |
-| `storage` | scalar, structured | `"edge"` (default): the value is on the membership relationship. `"node"`: the value is on the instance node |
+| `storage` | scalar, structured | `"edge"` (default): the value is on the instance's is-a relationship to the type table (legacy: the set-trait relationship that types it). `"node"`: the value is on the instance node |
 | `association` | `relation` | A relationship type ULID. The field name is legacy |
 | `endpoint` | `relation` | `0` or `1`: the index the column's host occupies |
 

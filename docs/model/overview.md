@@ -38,7 +38,9 @@ Rules for the boundary:
 | **Projection** | A directed reading of a relationship from one endpoint, identified as `{relationshipTypeId}:{0\|1}` |
 | **Trait** | A flag or configuration attached to a relationship type (`set`, `ordered`, `symmetric`) that changes how relationships of that type behave |
 | **Set** | A node that contains member nodes through relationships whose type has the `set` trait. See [sets-and-type-tables.md](./sets-and-type-tables.md) |
-| **Type table** | A set used as a type: its members are its instances, and its columns define the scalars stored on membership |
+| **is-a** | The core relationship type that says one node is a kind of another (instance or subtype alike). The source of type identity. See [core-ontology.md](./core-ontology.md) |
+| **Core ontology** | The relationship types and ids every server provides, with canonical ULIDs: is-a, membership, and the reserved Type node |
+| **Type table** | A type whose kinds are its instances, and whose columns define the scalars stored on each is-a relationship |
 | **Ontology** | The semantic configuration of a corpus: relationship types, traits, predicates, patterns and member scopes. Preferred over "schema" for modeling prose |
 | **Schema** | Narrow, structural uses only: `schema.json` enums, and the query cache's schema version |
 | **Corpus** | One content root: its own nodes, relationships and model files. Sessions may combine several. See [corpora.md](./corpora.md) |

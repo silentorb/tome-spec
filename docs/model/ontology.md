@@ -8,7 +8,7 @@ A corpus's **ontology** is its semantic configuration:
 - **patterns**, which attach traits to relationship types;
 - **member scopes**, which bind a type table to a predicate.
 
-Relationship types come from `associations.json` and may also be authored as nodes. The ontology is compiled into a runtime of **predicates** and **patterns**.
+Every session starts from the built-in [core ontology](./core-ontology.md) (is-a, membership). Further relationship types come from `associations.json` and may also be authored as nodes. The ontology is compiled into a runtime of **predicates** and **patterns**.
 
 ## When to read this
 
@@ -32,7 +32,7 @@ A relationship type has:
 | **Role ids** | Two globally unique ULIDs, one per role. A role id names a side of a relationship anywhere in the session, so a query can hop "by role" without knowing the type and index |
 | **Role titles** | Display labels, one per role. Labels are never machine identity |
 | **Traits** | Optional set of trait keys, each optionally with configuration. Keys are unique per type |
-| **Endpoints** | Optional: for each index, the type table whose instances may occupy that position |
+| **Endpoints** | Optional: for each index, the type whose kinds may occupy that position. A node qualifies when the type is among its types ([core-ontology.md](./core-ontology.md#type-identity)), so kinds of subtypes qualify too |
 
 When a type omits role ids, implementations **must** derive them deterministically from the type id (see [model-files/associations.md](../interface/model-files/associations.md#role-id-bridging)) so every reader agrees on them.
 
@@ -61,9 +61,9 @@ The ontology compiles into a runtime with two kinds of entry:
 
 ### Node-authored ontology
 
-A corpus may author ontology as nodes as well as (or instead of) `associations.json`. `ontology.json` names the **type tables** whose members play each ontology role:
+A corpus may author ontology as nodes as well as (or instead of) `associations.json`. `ontology.json` names the **type tables** whose instances (is-a kinds) play each ontology role:
 
-| Ontology role | Member nodes are… | Carries (node property) |
+| Ontology role | Instances are… | Carries (node property) |
 | --- | --- | --- |
 | `ontology` | Ontology instances, the containers that activate other entries | — |
 | `relationshipType` | Relationship-type definitions | `relationshipType`: an object shaped like an `associations.json` entry. **The node id is the relationship type id** |
@@ -72,9 +72,11 @@ A corpus may author ontology as nodes as well as (or instead of) `associations.j
 | `authorizationModel`, `authorizationPolicy`, `idpBinding` | Access entries. See [access.md](./access.md) | — |
 
 **Activation.** An instance is **active** only when all of these hold:
-1. It is a member of its role's type table.
-2. It is a member of **at least one ontology instance**.
+1. It is-a its role's type table directly. **(Legacy)** set-trait membership of another type into the type table also counts. Registered in [compatibility.md](../interface/compatibility.md).
+2. It is a member of **at least one ontology instance**, through a set-trait relationship type other than is-a (normally core membership). Being in an ontology instance is containment, not typing.
 3. It carries a valid payload property.
+
+Ontology instances are themselves the instances (is-a kinds, or legacy members) of the `ontology` type table.
 
 Instances with incomplete or unparseable payloads are inactive. They are skipped, not treated as errors.
 
@@ -82,21 +84,23 @@ Instances with incomplete or unparseable payloads are inactive. They are skipped
 
 ### Merge order
 
-1. Load `associations.json` as the base registry.
-2. Overlay active relationship-type nodes. **The node wins** on the same id.
-3. Compile the merged registry into predicates and patterns.
-4. Overlay active predicate nodes. **The node wins** on the same predicate id.
-5. In a multi-corpus session, **union** each corpus's contributions. See [corpora.md](./corpora.md#model-merge).
+1. Start from the [core ontology](./core-ontology.md#provision-and-precedence).
+2. Load `associations.json` over it.
+3. Overlay active relationship-type nodes. **The node wins** on the same id.
+4. Re-apply the core entries. **The core wins** on a core id.
+5. Compile the merged registry into predicates and patterns.
+6. Overlay active predicate nodes. **The node wins** on the same predicate id.
+7. In a multi-corpus session, **union** each corpus's contributions. See [corpora.md](./corpora.md#model-merge).
 
 When moving a type from `associations.json` to a node, keep its ULID and role ids, so existing relationships stay valid.
 
-The `set` trait can still come from `associations.json`. That bootstrap remains until typing itself can be expressed in node-native patterns.
+Typing and activation need no corpus-declared set type: is-a and membership are always present in the core.
 
 ### Invalidation
 
 The compiled runtime **must** be rebuilt when any of these change:
 - `associations.json` or `ontology.json`;
-- set membership in an ontology type table;
+- is-a or set membership in an ontology type table, or membership in an ontology instance;
 - a `relationshipType`, `predicate` or `memberScope` property on an ontology node.
 
 ### Supported node-filter shapes
@@ -119,6 +123,7 @@ A predicate's Imp graph is evaluated as a node filter. Servers **must** support 
 
 ## See also
 
+- [core-ontology.md](./core-ontology.md)
 - [sets-and-type-tables.md](./sets-and-type-tables.md)
 - [model-files/associations.md](../interface/model-files/associations.md), [model-files/ontology.md](../interface/model-files/ontology.md)
 - [querying.md](./querying.md)

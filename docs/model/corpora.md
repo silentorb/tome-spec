@@ -72,6 +72,7 @@ Model files are of two kinds:
 | **Shared model** | `associations.json`, `schema.json`, `table-schemas.json`, `ontology.json` (and Doc-owned shared files) | **Unioned** in memory. A merged file is never written back |
 | **Local metadata** | `corpus.json` (and Doc-owned local files) | Kept **per corpus**. Never flattened |
 
+- The [core ontology](./core-ontology.md) is present in every session before any corpus model file is read, and core ids are never taken from a corpus.
 - Relationship types, table schemas and ontology contributions are unioned by id. Corpora that share a relationship type **must** use the same ULID with an identical definition. Matching titles alone don't merge.
 - `schema.json` relationship rules and enums are unioned, subject to the conflict rules above.
 - Each corpus keeps its own home node and archive hub. Archive state is computed against every corpus's hub.

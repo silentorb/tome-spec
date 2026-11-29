@@ -1,6 +1,6 @@
 # `ontology.json` (ontology role type tables)
 
-Version **1**. A shared model file, optional. It names the **type tables** whose members play ontology roles. Model: [ontology.md](../../model/ontology.md#node-authored-ontology), [access.md](../../model/access.md).
+Version **1**. A shared model file, optional. It names the **type tables** whose instances (is-a kinds) play ontology roles. Model: [ontology.md](../../model/ontology.md#node-authored-ontology), [access.md](../../model/access.md).
 
 ## Shape
 

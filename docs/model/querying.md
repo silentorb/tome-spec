@@ -22,7 +22,7 @@ Tome's node types and hop parameters: [imp-query.md](../interface/imp-query.md).
 - `context` may carry:
   - `pageNodeId`: the node a query is relative to;
   - `parameters`: Imp parameter values;
-  - `allowedTypeIds`: restrict to instances of these type tables;
+  - `allowedTypeIds`: restrict to nodes whose types ([core-ontology.md](./core-ontology.md#type-identity)) include one of these;
   - `searchRole`: `title` or `content`.
 - Queries **must not** mutate anything. Imp has no mutation operators, and none may be added for Tome.
 - Queries see **live** nodes only. Archived nodes and relationships are excluded.

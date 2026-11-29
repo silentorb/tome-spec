@@ -35,6 +35,8 @@ Layers keep their own registries for the surfaces they own.
 | -- | ------- | ----------- | ----------- | ----- |
 | `associations-perspectives-key` | model file | `associations.json` entry key `perspectives` | `roles` | `roles` wins when both are present. See [associations.md](./model-files/associations.md#legacy-perspectives) |
 | `associations-missing-role-ids` | model file | Entry without `roleIds` | Explicit `roleIds` | Readers bridge deterministic ids. See [associations.md](./model-files/associations.md#role-id-bridging) |
+| `redeclared-core-relationship-type` | model file | `associations.json` entry (or relationship-type node) whose id is a [core ontology](../model/core-ontology.md) id | No entry: the core is built in | Ignored on read; the core definition wins. See [associations.md](./model-files/associations.md#core-ids) |
+| `set-membership-typing` | stored relationships | Membership in a type table through a set-trait type other than is-a, counted as typing | is-a relationships | Counts as a direct type only when the type table has a type-table schema entry, or is an ontology role type table. is-a wins for scalars when both exist. See [core-ontology.md](../model/core-ontology.md#type-identity) |
 | `corpus-json-filename` | model file | `model/workspace.json` | `model/corpus.json` | Read only when `corpus.json` is absent. Never merged with it |
 | `schema-rule-label-key` | model file | `schema.json` relationship rule key `label` | `type` | — |
 | `server-config-v1` | server config | `store` + `cache` (+ `store.options.corpora`) | v2 `dataStores` + `sync` | Normalized on read |

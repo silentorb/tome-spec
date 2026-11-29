@@ -17,6 +17,7 @@ Everything under `docs/` is written **primarily for AI agents**: stable, high-le
 | --- | --- | --- |
 | Model | [overview.md](./model/overview.md) | Core vs Doc Tome; glossary |
 | Model | [graph.md](./model/graph.md) | Nodes, relationships, projections, enums, archive |
+| Model | [core-ontology.md](./model/core-ontology.md) | Built-in is-a and membership types, canonical ids, type identity |
 | Model | [ontology.md](./model/ontology.md) | Relationship types, traits, predicates, patterns |
 | Model | [sets-and-type-tables.md](./model/sets-and-type-tables.md) | Sets, type tables, membership |
 | Model | [corpora.md](./model/corpora.md) | Corpora and multi-corpus sessions |

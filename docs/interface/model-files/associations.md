@@ -74,6 +74,15 @@ Writers **should** persist explicit `roleIds`. Registered in [compatibility.md](
 - `roleIds` is always written.
 - Unknown fields are preserved. See the [superset rule](./README.md#superset-rule).
 
+## Core ids
+
+The relationship types of the [core ontology](../../model/core-ontology.md) are built into every server. They need no entry here.
+
+- A file **should not** contain an entry whose key is a core id.
+- Readers **must** ignore such an entry, and the core definition applies. Registered in [compatibility.md](../compatibility.md).
+- Writers **must not** write one.
+- The core role ids count toward role-id uniqueness: a corpus type **must not** reuse them.
+
 ## Merge
 
-Merging is a union by type id across corpora and across node-authored types, where the node wins. Role-id uniqueness is re-checked on the merged registry. See [ontology.md](../../model/ontology.md#merge-order).
+Merging is a union by type id across corpora and across node-authored types, where the node wins, on top of the core ontology, where the core wins. Role-id uniqueness is re-checked on the merged registry. See [ontology.md](../../model/ontology.md#merge-order).
