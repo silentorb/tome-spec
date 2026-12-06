@@ -27,19 +27,46 @@ Errors are `{ "error": string }`, sometimes with extra fields.
 | 404 | `not found` (unknown node or relationship, or an unknown route) |
 | 409 | A state conflict: `duplicate`, `already archived`, `not archived` |
 | 500 | Unexpected server error (`error` is the message) |
-| 503 | `cache_syncing` (see [Readiness](#readiness)) |
+| 503 | `cache_syncing` or `dormant` (see [Readiness](#readiness)) |
 
 ### Readiness
 
-The server may accept connections while its cache is still syncing. Until it is ready:
-- `GET /api/health`, `GET /api/me`, `/api/sessions` and sign-in routes answer normally;
-- **every other route returns `503`**, with a body like this:
+The server may accept connections before it can serve. It isn't ready while its cache is still **syncing**, or while it is **dormant**. In both cases:
+- `GET /api/health`, `GET /api/me`, `/api/sessions` and sign-in routes answer normally. One exception: while dormant because the authentication provider failed, sign-in routes return the dormant `503` too.
+- **every other route returns `503`**.
+
+While syncing, the body looks like this:
 
 ```json
 { "error": "cache_syncing", "syncing": true, "phase": "…", "progress": 0.4, "current": 120, "total": 300, "message": "…" }
 ```
 
-`phase`, `progress` (0..1), `current`, `total` and `message` are optional.
+`phase`, `progress` (0..1), `current`, `total` and `message` are optional. A server with extensions also reports its first extension load this way, once the cache is synced (`phase` `load_extensions`), and then becomes ready or dormant.
+
+#### Dormant mode
+
+A server goes **dormant** when something it needs in order to operate fails to load. Today that means its extensions: a module import, an editor bundle build, or opening a searcher or authentication provider. A dormant server keeps running just enough to report that it isn't operating and why:
+
+```json
+{
+  "error": "dormant",
+  "dormant": {
+    "reason": "extensions",
+    "message": "…",
+    "failures": [
+      { "extensionId": "…", "stage": "import", "message": "…" }
+    ]
+  }
+}
+```
+
+- `reason` names what failed to load. Today it is always `extensions`.
+- `message` is a human-readable summary.
+- `failures` has one entry per failure. Each `stage` is `configuration` (the extensions configuration itself can't be read; `extensionId` is then `extensions.json`), `import`, `editor_bundle`, `searcher` or `authentication`.
+
+A server can go dormant while its cache is still syncing. Health then reports both, and gated routes keep returning `cache_syncing` until the sync finishes.
+
+A dormant server never resumes on its own. It operates again only once it reloads successfully after something outside it changed, such as a corrected configuration. An implementation without extensions never goes dormant.
 
 ### Identity
 
@@ -58,7 +85,7 @@ Not gated by readiness or authorization.
 { "ok": true, "ready": true, "syncing": false, "principal": null, "phase": "ready", "progress": 1, "message": "cache ready" }
 ```
 
-`principal` is `{ "accountNodeId": ULID }` or `null`. While syncing, `ready` is `false`, `syncing` is `true`, and the optional progress fields from [Readiness](#readiness) appear.
+`principal` is `{ "accountNodeId": ULID }` or `null`. While syncing, `ready` is `false`, `syncing` is `true`, and the optional progress fields from [Readiness](#readiness) appear. While dormant, `ready` is `false` and the response has a `dormant` object, shaped like the one in the dormant `503` body ([Dormant mode](#dormant-mode)).
 
 ### `GET /api/me`
 
